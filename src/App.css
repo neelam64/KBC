@@ -5,3 +5,12 @@
   display: flex;
   flex-direction: column;
 }
+.main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: url("https://i.pinimg.com/originals/f1/17/23/f11723f9894882a76ce18a626cc5ad69.jpg")
+    center;
+  height: 100%;
+  background-size: cover;
+}

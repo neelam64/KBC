@@ -2,11 +2,31 @@ import React from 'react';
 import { useState , useEffect } from 'react';
 import { MDBRow , MDBCol , MDBListGroup , MDBBtn } from 'mdb-react-ui-kit';
 import './App.css';
+import Quiz from './Components/Quiz';
+import {data,prizeMoney} from "./data";
 
 function App() {
+  const [questionNumber, setQuestionNumber] = useState(1);//by default game will start with ques no. 1
+  const [timeOut, setTimeOut] = useState(false);
   return (
     <div className="App">
-      <h1>Quiz</h1>
+      <MDBRow>
+        <MDBCol md="9"> 
+          <div className='main'>
+            <div style= {{ height: "50%" }}>
+              <Quiz
+              data={data}
+              questionNumber={questionNumber}
+              setQuestionNumber={setQuestionNumber}
+              setTimeOut={setTimeOut}
+              />
+            </div>
+          </div>
+        </MDBCol>
+        <MDBCol md="3">
+            Money
+        </MDBCol>
+      </MDBRow>
     </div>
   );
 }
