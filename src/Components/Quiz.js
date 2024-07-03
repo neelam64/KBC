@@ -1,4 +1,4 @@
-import {useState, useEffect} from 'react';
+import React,{useState, useEffect} from 'react';
 
 const Quiz = ({data,questionNumber,setQuestionNumber,setTimeOut}) => {
     const [question,setQuestion]=useState(null); //state as user proceeds with correct question
@@ -13,6 +13,14 @@ const Quiz = ({data,questionNumber,setQuestionNumber,setTimeOut}) => {
    <div className="quiz">
     <div className="question">{question?.question}</div>
    {/*each question will be stored in question state*/}
+   <div className="answers">
+    {question?.answers.map((item) => (
+      <div className={selectedAnswer === item ? className : "answer"}> {/*item is actual answer*/}
+         
+        {item.text}
+    </div>
+    ))}
+   </div>
    </div>
   );
 };

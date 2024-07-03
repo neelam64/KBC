@@ -13,6 +13,9 @@ function App() {
       <MDBRow>
         <MDBCol md="9"> 
           <div className='main'>
+            <div style= {{ height: "50%",position: "relative" }}>
+              <div className="timer">Timer</div>
+            </div>
             <div style= {{ height: "50%" }}>
               <Quiz
               data={data}
@@ -23,8 +26,15 @@ function App() {
             </div>
           </div>
         </MDBCol>
-        <MDBCol md="3">
-            Money
+        <MDBCol md="3" className="money">
+          <MDBListGroup className="money-list"> 
+            {prizeMoney.map((item) => (
+              <>
+              <li className={questionNumber=== item.id ? "item active" : "item"}> </li>
+              <h5 className="amount">{item.amount} </h5> {/* this class will display amount */}
+              </>
+            ))}
+          </MDBListGroup>
         </MDBCol>
       </MDBRow>
     </div>
