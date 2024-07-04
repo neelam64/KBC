@@ -28,11 +28,17 @@ function App() {
         </MDBCol>
         <MDBCol md="3" className="money">
           <MDBListGroup className="money-list"> 
-            {prizeMoney.map((item) => (
+          <hr />
+             {prizeMoney.map((item) => (
               <>
-              <li className={questionNumber=== item.id ? "item active" : "item"}> </li>
-              <h5 className="amount">{item.amount} </h5> {/* this class will display amount */}
-              </>
+              <li
+               className={
+               questionNumber === item.id ? "item active" : "item"
+               }
+               >
+       <h5 className="amount">{item.amount}</h5>
+    </li>
+  </>
             ))}
           </MDBListGroup>
         </MDBCol>
