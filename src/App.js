@@ -4,6 +4,7 @@ import { MDBRow , MDBCol , MDBListGroup , MDBBtn } from 'mdb-react-ui-kit';
 import './App.css';
 import Quiz from './Components/Quiz';
 import {data,prizeMoney} from "./data";
+import Timer from './Components/Timer';
 
 function App() {
   const [questionNumber, setQuestionNumber] = useState(1);//by default game will start with ques no. 1
@@ -14,7 +15,12 @@ function App() {
         <MDBCol md="9"> 
           <div className='main'>
             <div style= {{ height: "50%",position: "relative" }}>
-              <div className="timer">Timer</div>
+              <div className="timer">Timer
+                <Timer
+                setTimeOut={setTimeOut}
+                questionNumber={questionNumber}
+                />
+              </div>
             </div>
             <div style= {{ height: "50%" }}>
               <Quiz
